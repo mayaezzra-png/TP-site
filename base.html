@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title or "BookShelf Pro" }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <nav>
+    {% if session.get("user_email") %}
+      <a href="{{ url_for('books_list') }}">Livres</a>
+      <a href="{{ url_for('book_new') }}">Ajouter</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+      <span>{{ session.get("user_email") }}</span>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div>
+        {% for category, message in messages %}
+          <p>{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <hr>
+
+  {% block content %}{% endblock %}
+</body>
+</html>

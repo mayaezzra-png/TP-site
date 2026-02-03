@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if mode == "create" %}
+  <h1>Ajouter un livre</h1>
+  <form method="post" action="{{ url_for('book_new_post') }}">
+{% else %}
+  <h1>Éditer un livre</h1>
+  <form method="post" action="{{ url_for('book_edit_post', book_id=book.id) }}">
+{% endif %}
+
+  <label>Titre</label><br>
+  <input name="title" value="{{ form_data.title if form_data else '' }}" required><br>
+  {% if errors.title %}<p>{{ errors.title }}</p>{% endif %}
+  <br>
+
+  <label>Auteur</label><br>
+  <input name="author" value="{{ form_data.author if form_data else '' }}" required><br>
+  {% if errors.author %}<p>{{ errors.author }}</p>{% endif %}
+  <br>
+
+  <label>Année</label><br>
+  <input name="year" value="{{ form_data.year if form_data else '' }}" required><br>
+  {% if errors.year %}<p>{{ errors.year }}</p>{% endif %}
+  <br>
+
+  <label>Description</label><br>
+  <textarea name="description" rows="4">{{ form_data.description if form_data else '' }}</textarea>
+  <br><br>
+
+  <button type="submit">Enregistrer</button>
+  <a href="{{ url_for('books_list') }}">Annuler</a>
+</form>
+
+{% endblock %}

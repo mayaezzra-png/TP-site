@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Connexion</h1>
+
+<form method="post" action="{{ url_for('login_post') }}">
+  <input type="hidden" name="next_url" value="{{ next_url }}">
+
+  <label>Email</label><br>
+  <input name="email" type="email" required><br><br>
+
+  <label>Mot de passe</label><br>
+  <input name="password" type="password" required><br><br>
+
+  <button type="submit">Se connecter</button>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Confirmation suppression</h1>
+
+<p>Voulez-vous supprimer : {{ book.title }} ({{ book.author }}) ?</p>
+
+<form method="post" action="{{ url_for('book_delete', book_id=book.id) }}">
+  <button type="submit">Oui supprimer</button>
+  <a href="{{ url_for('book_detail', book_id=book.id) }}">Non</a>
+</form>
+{% endblock %}
